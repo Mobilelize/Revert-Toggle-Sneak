@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.mobilelize.revert_toggle_sneak.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "KeyBindingMixin",
+    "StickyKeyBindingAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

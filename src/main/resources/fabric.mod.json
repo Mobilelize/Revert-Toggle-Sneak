@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "revert-toggle-sneak",
+  "version": "${version}",
+  "name": "Revert Toggle Sneak",
+  "description": "Revert Toggle Sneak brings back the classic toggle-sneak behavior. With this mod, sneaking stays active through inventories, menus, and other screens.",
+  "authors": ["Mobilelize"],
+  "contact": {},
+  "license": "MIT",
+  "accessWidener" : "revert-toggle-sneak.accessWidener",
+  "icon": "assets/revert-toggle-sneak/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "net.mobilelize.revert_toggle_sneak.client.RevertToggleSneakClient"
+    ],
+    "main": [
+      "net.mobilelize.revert_toggle_sneak.RevertToggleSneak"
+    ]
+  },
+  "mixins": [
+    "revert-toggle-sneak.mixins.json",
+    {
+      "config": "revert-toggle-sneak.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": ">=${minecraft_version}"
+  }
+}
