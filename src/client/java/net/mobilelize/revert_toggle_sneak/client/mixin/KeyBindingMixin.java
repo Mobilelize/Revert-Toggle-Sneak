@@ -1,8 +1,7 @@
 package net.mobilelize.revert_toggle_sneak.client.mixin;
 
-import net.minecraft.client.option.GameOptions;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.option.StickyKeyBinding;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.ToggleKeyMapping;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -13,21 +12,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
 
-@Mixin(KeyBinding.class)
+@Mixin(KeyMapping.class)
 public class KeyBindingMixin {
 
-    @Shadow @Final private static Map<String, KeyBinding> KEYS_BY_ID;
+    @Shadow @Final
+    private static Map<String, KeyMapping> ALL;
 
-    @Inject(method = "unpressAll", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "releaseAll", at = @At("HEAD"), cancellable = true)
     private static void unpressAll(CallbackInfo ci) {
-        for (KeyBinding keyBinding : KEYS_BY_ID.values()) {
-            if (keyBinding.getId().equals("key.sneak")) {
-                if (keyBinding instanceof StickyKeyBinding stickyKeyBinding) {
-                    BooleanSupplier toggleGetter = ((StickyKeyBindingAccessor) stickyKeyBinding).getToggleGetter();
-                    if (toggleGetter.getAsBoolean()) continue;
+
+        for (KeyMapping keyBinding : ALL.values()) {
+            if (keyBinding.getName().equals("key.sneak")) {
+                if (keyBinding instanceof ToggleKeyMapping stickyKeyBinding) {
+                    BooleanSupplier needsToggle = ((StickyKeyBindingAccessor) stickyKeyBinding).getNeedsToggle();
+                    if (needsToggle.getAsBoolean()) continue;
                 }
             }
-            keyBinding.reset();
+            keyBinding.release();
         }
         ci.cancel();
     }
